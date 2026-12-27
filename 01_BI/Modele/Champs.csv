@@ -1,0 +1,71 @@
+﻿Table;Champ;Type;Visibilité;Définition
+Sites;Site;int64;Visible;Sites • Site
+Sites;Residence;string;Visible;Sites • Residence
+Sites;Agence;string;Visible;Sites • Agence
+Sites;X;int64;Visible;Sites • X
+Sites;Y;int64;Visible;Sites • Y
+Sites;Parc;int64;Visible;Sites • Parc
+Sites;AnneeBat;int64;Visible;Sites • AnneeBat
+Sites;DPE;string;Visible;Sites • DPE
+Sites;Surface;int64;Visible;Sites • Surface
+Sites;LoyerBase;int64;Visible;Sites • LoyerBase
+Sites;Score;double;Visible;Sites • Score
+Sites;Rang;int64;Visible;Sites • Rang
+Sites;RangAlerte;int64;Visible;Sites • RangAlerte
+Mensuel;Periode;int64;Masqué;Mensuel • Periode
+Mensuel;Site;int64;Visible;Mensuel • Site
+Mensuel;VacTravaux;int64;Visible;Mensuel • VacTravaux
+Mensuel;VacRotation;int64;Visible;Mensuel • VacRotation
+Mensuel;Loyer;int64;Visible;Mensuel • Loyer
+Mensuel;Facture;int64;Visible;Mensuel • Facture
+Mensuel;Encaisse;int64;Visible;Mensuel • Encaisse
+Mensuel;Budget;int64;Visible;Mensuel • Budget
+Mensuel;Depense;int64;Visible;Mensuel • Depense
+Mensuel;Demandes;int64;Visible;Mensuel • Demandes
+Mensuel;Hors48h;int64;Visible;Mensuel • Hors48h
+Mensuel;Reclamations;int64;Visible;Mensuel • Reclamations
+Mensuel;Panne;int64;Visible;Mensuel • Panne
+Mensuel;Releves;int64;Visible;Mensuel • Releves
+Mensuel;Alertes;int64;Visible;Mensuel • Alertes
+Mensuel;Wh;int64;Visible;Mensuel • Wh
+Mensuel;DateMois;dateTime;Masqué;Premier jour du mois de rattachement.
+Calendrier;Periode;int64;Visible;Calendrier • Periode
+Calendrier;Annee;int64;Visible;Calendrier • Annee
+Calendrier;Mois;int64;Visible;Calendrier • Mois
+Calendrier;Libelle;string;Visible;Calendrier • Libelle
+Calendrier;Date;dateTime;Visible;Date civile unique.
+Calendrier;Trimestre;string;Visible;Trimestre civil.
+Calendrier;MoisCourt;string;Visible;Libellé abrégé, tri du premier au dernier mois.
+Evaluation;Jeu;string;Visible;Evaluation • Jeu
+Evaluation;Methode;string;Visible;Evaluation • Methode
+Evaluation;AP;double;Visible;Evaluation • AP
+Evaluation;AUC;double;Visible;Evaluation • AUC
+Evaluation;Brier;double;Visible;Evaluation • Brier
+Evaluation;Visites;int64;Visible;Evaluation • Visites
+Evaluation;Incidents;int64;Visible;Evaluation • Incidents
+Evaluation;Detectes;int64;Visible;Evaluation • Detectes
+Evaluation;Precision12;double;Visible;Evaluation • Precision12
+Evaluation;Rappel12;double;Visible;Evaluation • Rappel12
+Evaluation;Observations;int64;Visible;Evaluation • Observations
+Evaluation;Retenu;int64;Visible;Evaluation • Retenu
+Previsions;Site;int64;Visible;Previsions • Site
+Previsions;Periode;int64;Masqué;Previsions • Periode
+Previsions;MoisCible;int64;Visible;Previsions • MoisCible
+Previsions;Cible;int64;Visible;Previsions • Cible
+Previsions;Methode;string;Visible;Previsions • Methode
+Previsions;Score;double;Visible;Previsions • Score
+Previsions;Rang;int64;Visible;Previsions • Rang
+Previsions;RangAlerte;int64;Visible;Previsions • RangAlerte
+Previsions;DateMois;dateTime;Masqué;Premier jour du mois de rattachement.
+Previsions;DateScore;dateTime;Masqué;Premier jour du mois de rattachement.
+Reduction;Valeur;int64;Visible;Reduction • Valeur
+Cout;Valeur;int64;Visible;Cout • Valeur
+Capacite;Visites;int64;Visible;Capacite • Visites
+Comparatif;Site;int64;Visible;Comparatif • Site
+Comparatif;Periode;int64;Masqué;Comparatif • Periode
+Comparatif;MoisCible;int64;Visible;Comparatif • MoisCible
+Comparatif;Cible;int64;Visible;Comparatif • Cible
+Comparatif;Methode;string;Visible;Comparatif • Methode
+Comparatif;Score;double;Visible;Comparatif • Score
+Comparatif;Rang;int64;Visible;Comparatif • Rang
+Comparatif;DateMois;dateTime;Masqué;Premier jour du mois de rattachement.

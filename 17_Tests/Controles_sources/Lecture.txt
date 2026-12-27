@@ -1,0 +1,5 @@
+Aissatou Diallo / Habitat360 / Archive des contrôles V2
+
+Aissatou_Diallo_H3.pbip 9 tables, 7 relations, 73 mesures, 6 rôles.
+11 pages, 246 objets, 9 signets, 223 références visuelles examinées.
+Structure hors Desktop uniquement. Aucun calcul DAX ni contrôle de sécurité effectif.

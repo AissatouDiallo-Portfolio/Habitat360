@@ -1,0 +1,6 @@
+Periode,Site,VacTravaux,VacRotation,Loyer,Facture,Encaisse,Budget,Depense,Demandes,Hors48h,Reclamations,Panne,Motif
+202201,43,10,3,589,139004,134884,16268,17673,10,3,3,0,Doublon
+202202,69,10,9,544,107168,103785,13177,13630,14,0,3,0,Doublon
+202204,76,2,3,486,115182,114048,17787,16998,12,1,1,0,Doublon
+202201,999,6,7,580,165300,160505,21903,18500,11,3,4,0,Site inconnu
+202201,73,3,3,509,-1,131269,20139,14303,25,5,12,0,Montants invalides

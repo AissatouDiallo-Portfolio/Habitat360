@@ -1,0 +1,30 @@
+// Aissatou Diallo / Habitat360
+// Vue Requête DAX de Desktop. Lancer hors rôle après Actualiser.
+// Les résultats attendus proviennent des agrégats indépendants.
+// Le seuil autorise uniquement le dernier arrondi de centime.
+EVALUATE
+VAR Essais =
+    UNION(
+    ROW("Contrôle", "Vacance", "Attendu", 8989907, "Mesuré", CALCULATE([Coût de la vacance], 'Calendrier'[Annee] = 2025)),
+    ROW("Contrôle", "Vacance N-1", "Attendu", 8861604, "Mesuré", CALCULATE([Coût de la vacance N-1], 'Calendrier'[Annee] = 2025)),
+    ROW("Contrôle", "Occupation en travaux", "Attendu", 4906483, "Mesuré", CALCULATE([Pendant les travaux], 'Calendrier'[Annee] = 2025)),
+    ROW("Contrôle", "Contrôle du pont", "Attendu", 0, "Mesuré", CALCULATE([Contrôle locatif], 'Calendrier'[Annee] = 2025)),
+    ROW("Contrôle", "Écart au budget", "Attendu", 1241290, "Mesuré", CALCULATE([Écart au budget], 'Calendrier'[Annee] = 2025)),
+    ROW("Contrôle", "Agence Les Docks", "Attendu", 673049, "Mesuré", CALCULATE([Écart au budget], 'Calendrier'[Annee] = 2025, 'Sites'[Agence] = "Les Docks")),
+    ROW("Contrôle", "Simulation", "Attendu", 340648.3, "Mesuré", CALCULATE([Solde simulé], 'Calendrier'[Annee] = 2025, 'Reduction'[Valeur] = 10, 'Cout'[Valeur] = 150)),
+    ROW("Contrôle", "Visites totales", "Attendu", 144, "Mesuré", CALCULATE([Sélections], 'Calendrier'[Annee] = 2025)),
+    ROW("Contrôle", "Incidents observés", "Attendu", 205, "Mesuré", CALCULATE([Cas observés], 'Calendrier'[Annee] = 2025)),
+    ROW("Contrôle", "Logistique", "Attendu", 68, "Mesuré", CALCULATE([Cas repérés], 'Calendrier'[Annee] = 2025)),
+    ROW("Contrôle", "Alertes", "Attendu", 68, "Mesuré", CALCULATE([Cas par alertes], 'Calendrier'[Annee] = 2025)),
+    ROW("Contrôle", "À 18 visites", "Attendu", 94, "Mesuré", CALCULATE([Cas repérés], 'Calendrier'[Annee] = 2025, 'Capacite'[Visites] = 18)),
+    ROW("Contrôle", "Réseau de neurones", "Attendu", 66, "Mesuré", CALCULATE([Repérés par méthode], 'Calendrier'[Annee] = 2025, 'Comparatif'[Methode] = "Neurones")),
+    ROW("Contrôle", "Origine des scores 2025", "Attendu", 1584, "Mesuré", CALCULATE([Scores à date], 'Calendrier'[Annee] = 2025)),
+    ROW("Contrôle", "Tournée de janvier 2026", "Attendu", 12, "Mesuré", CALCULATE([Visites proposées], 'Calendrier'[Annee] = 2025))
+    )
+RETURN
+ADDCOLUMNS(
+    Essais,
+    "Statut",
+    IF(NOT ISBLANK([Mesuré]) && ABS([Mesuré] - [Attendu]) < 0.005, "OK", "À contrôler")
+)
+ORDER BY [Contrôle]

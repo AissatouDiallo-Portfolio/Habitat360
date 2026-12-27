@@ -1,0 +1,80 @@
+﻿Source;Champ;Type ou clé;Définition
+Sites;Site;INTEGER / clé 1;Identifiant de résidence. De 1 à 144.
+Sites;Residence;TEXT;Nom simulé de la résidence.
+Sites;Agence;TEXT;Agence responsable. Six secteurs simulés.
+Sites;X;INTEGER;Abscisse locale en mètres. Plan sans correspondance géographique réelle.
+Sites;Y;INTEGER;Ordonnée locale en mètres. Plan sans correspondance géographique réelle.
+Sites;Parc;INTEGER;Logements, occupés ou disponibles. Une seule fois par site pour un effectif.
+Sites;AnneeBat;INTEGER;Année de construction simulée.
+Sites;DPE;TEXT;Classe énergétique attribuée à la résidence entière, A à G, figée sur la période.
+Sites;Surface;INTEGER;Surface totale des logements de la résidence en m².
+Sites;LoyerBase;INTEGER;Loyer unitaire mensuel de 2022 en euros.
+Gestion;Periode;INTEGER / clé 1;Mois d’observation AAAAMM. Dernier mois disponible pour prédire le mois suivant.
+Gestion;Site;INTEGER / clé 2;Identifiant de résidence. De 1 à 144.
+Gestion;VacTravaux;INTEGER;Logements vacants pour travaux dans le mois. La somme annuelle est en mois-logements.
+Gestion;VacRotation;INTEGER;Logements vacants entre deux locations, hors travaux.
+Gestion;Loyer;INTEGER;Loyer unitaire du mois en euros. Hypothèse de plus 10 € par an.
+Gestion;Facture;INTEGER;Loyers facturés sur les logements occupés pendant le mois, en euros.
+Gestion;Encaisse;INTEGER;Montant en euros reçu avant la fin du mois d’émission sur la facturation du mois.
+Gestion;Budget;INTEGER;Budget mensuel des travaux en euros.
+Gestion;Depense;INTEGER;Dépenses de travaux du mois en euros.
+Gestion;Demandes;INTEGER;Nombre de demandes d’intervention durant le mois.
+Gestion;Hors48h;INTEGER;Demandes dont la première intervention excède 48 heures.
+Gestion;Reclamations;INTEGER;Nombre de demandes ayant entraîné une réclamation dans la simulation.
+Gestion;Panne;INTEGER;Une panne collective au moins dans le mois observé. Indicateur 0 ou 1.
+Mesures;Periode;INTEGER / clé 1;Mois d’observation AAAAMM. Dernier mois disponible pour prédire le mois suivant.
+Mesures;Site;INTEGER / clé 2;Identifiant de résidence. De 1 à 144.
+Mesures;Releves;INTEGER;Nombre de couples logement-jour observés pendant le mois.
+Mesures;Alertes;INTEGER;Nombre de relevés signalés dans le mois. Diviser par Releves pour un taux.
+Mesures;Wh;INTEGER;Énergie mesurée en wattheures, chauffage et eau chaude. Diviser par un milliard pour les GWh.
+Previsions;Site;INTEGER / clé 2;Identifiant de résidence. De 1 à 144.
+Previsions;Periode;INTEGER;Mois d’observation AAAAMM. Dernier mois disponible pour prédire le mois suivant.
+Previsions;MoisCible;INTEGER / clé 1;Mois suivant Periode au format AAAAMM.
+Previsions;Cible;INTEGER;Cas de panne du mois suivant. 1 ou 0 si connu, -1 pour janvier 2026 dans SQLite.
+Previsions;Methode;TEXT;Algorithme évalué. La règle sur alertes est calculée séparément en SQL.
+Previsions;Score;REAL;Sortie positive du classifieur entre 0 et 1. Usage de classement sans garantie de calibration.
+Previsions;Rang;INTEGER;Ordre décroissant du score dans le mois cible. Le plus haut risque porte le rang 1.
+Evaluation;Jeu;TEXT / clé 1;Validation sur 2024 ou test sur 2025. Le découpage s’appuie sur le mois cible.
+Evaluation;Methode;TEXT / clé 2;Algorithme évalué. La règle sur alertes est calculée séparément en SQL.
+Evaluation;AP;REAL;Précision moyenne pondérée par les variations de rappel. De 0 à 1.
+Evaluation;AUC;REAL;Aire sous la courbe ROC sur toutes les observations de la période.
+Evaluation;Brier;REAL;Moyenne des écarts quadratiques entre score et cible binaire. Plus faible est préférable.
+Evaluation;Visites;INTEGER;Nombre de sélections sur la période à capacité fixée. Les sites peuvent revenir.
+Evaluation;Incidents;INTEGER;Somme des cas de panne observés sur la période d’évaluation.
+Evaluation;Detectes;INTEGER;Cas observés figurant dans les douze premiers rangs de leur mois.
+Evaluation;Precision12;REAL;Detectes divisés par Visites, de 0 à 1.
+Evaluation;Rappel12;REAL;Detectes divisés par Incidents, de 0 à 1.
+Evaluation;Observations;INTEGER;Nombre total de couples résidence et mois cible évalués.
+Evaluation;Retenu;INTEGER;1 pour la méthode sélectionnée sur la validation, y compris sur sa ligne de test.
+Détail Parquet;Jour;numérique;Numéro du jour dans le mois de la partition Parquet.
+Détail Parquet;Lot;numérique;Identifiant synthétique du logement de 1 à 36 000.
+Détail Parquet;Site;numérique;Identifiant de résidence. De 1 à 144.
+Détail Parquet;Wh;numérique;Énergie mesurée en wattheures, chauffage et eau chaude. Diviser par un milliard pour les GWh.
+Détail Parquet;Alerte;numérique;Indicateur de lecture atypique, 0 ou 1.
+Calendrier;Periode;numérique;Mois d’observation AAAAMM. Dernier mois disponible pour prédire le mois suivant.
+Calendrier;Annee;numérique;Année civile.
+Calendrier;Mois;numérique;Numéro du mois de 1 à 12.
+Calendrier;Libelle;texte;Numéro à deux chiffres et nom abrégé, pour trier les mois.
+Previsions BI;RangAlerte;numérique;Classement par proportion d’alertes le mois précédent. Départage par site.
+Sites BI;Score;numérique;Sortie positive du classifieur entre 0 et 1. Usage de classement sans garantie de calibration. Projection de janvier 2026.
+Sites BI;Rang;numérique;Ordre décroissant du score dans le mois cible. Le plus haut risque porte le rang 1. Projection de janvier 2026.
+Sites BI;RangAlerte;numérique;Classement par proportion d’alertes le mois précédent. Départage par site. Projection de janvier 2026.
+Variables modèle;TauxAlerte;numérique;Pourcentage des relevés signalés de la résidence dans le mois courant.
+Variables modèle;KwhJour;numérique;Énergie en kWh par logement et par jour.
+Variables modèle;Incidents100;numérique;Demandes d’intervention pour cent logements.
+Variables modèle;Lents100;numérique;Nombre de premières interventions tardives pour cent logements.
+Variables modèle;Panne;numérique;Une panne collective au moins dans le mois observé. Indicateur 0 ou 1.
+Variables modèle;Classe;numérique;DPE encodé par ordre de A = 0 à G = 6.
+Variables modèle;Age;numérique;Année courante moins année de construction.
+Variables modèle;Hiver;numérique;Cosinus du mois. Maximum en janvier et minimum en juillet. Indicateur de saisonnalité.
+Variables modèle;TauxAlerte_1;numérique;Pourcentage des relevés signalés de la résidence dans le mois courant. Décalage de 1 mois.
+Variables modèle;Incidents100_1;numérique;Demandes d’intervention pour cent logements. Décalage de 1 mois.
+Variables modèle;Panne_1;numérique;Une panne collective au moins dans le mois observé. Indicateur 0 ou 1. Décalage de 1 mois.
+Variables modèle;TauxAlerte_2;numérique;Pourcentage des relevés signalés de la résidence dans le mois courant. Décalage de 2 mois.
+Variables modèle;Incidents100_2;numérique;Demandes d’intervention pour cent logements. Décalage de 2 mois.
+Variables modèle;Panne_2;numérique;Une panne collective au moins dans le mois observé. Indicateur 0 ou 1. Décalage de 2 mois.
+v_parc;CoutTravaux;euros;VacTravaux × Loyer
+v_parc;CoutRotation;euros;VacRotation × Loyer
+v_parc;Ecart;euros;Depense moins Budget
+v_parc;Reste;euros;Facture moins Encaisse, à la fin du mois d’émission
+v_parc;Occupes;logements;Parc moins VacTravaux et VacRotation

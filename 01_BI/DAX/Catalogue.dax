@@ -1,0 +1,292 @@
+// Aissatou Diallo / Habitat360
+// Mensuel / Exploitation — Mois logements sur le périmètre sélectionné.
+Mois logements =
+SUMX(Mensuel,RELATED('Sites'[Parc]))
+
+// Mensuel / Exploitation — Pendant les travaux sur le périmètre sélectionné.
+Pendant les travaux =
+SUMX(Mensuel,'Mensuel'[VacTravaux]*'Mensuel'[Loyer])
+
+// Mensuel / Exploitation — Entre deux locations sur le périmètre sélectionné.
+Entre deux locations =
+SUMX(Mensuel,'Mensuel'[VacRotation]*'Mensuel'[Loyer])
+
+// Mensuel / Exploitation — Facturation sur le périmètre sélectionné.
+Facturation =
+SUM('Mensuel'[Facture])
+
+// Mensuel / Exploitation — Loyers encaissés sur le périmètre sélectionné.
+Loyers encaissés =
+SUM('Mensuel'[Encaisse])
+
+// Mensuel / Exploitation — Budget travaux sur le périmètre sélectionné.
+Budget travaux =
+SUM('Mensuel'[Budget])
+
+// Mensuel / Exploitation — Dépenses sur le périmètre sélectionné.
+Dépenses =
+SUM('Mensuel'[Depense])
+
+// Mensuel / Exploitation — Demandes reçues sur le périmètre sélectionné.
+Demandes reçues =
+SUM('Mensuel'[Demandes])
+
+// Mensuel / Exploitation — Retards sur le périmètre sélectionné.
+Retards =
+SUM('Mensuel'[Hors48h])
+
+// Mensuel / Exploitation — Réclamations reçues sur le périmètre sélectionné.
+Réclamations reçues =
+SUM('Mensuel'[Reclamations])
+
+// Mensuel / Exploitation — Cas de panne sur le périmètre sélectionné.
+Cas de panne =
+SUM('Mensuel'[Panne])
+
+// Mensuel / Exploitation — Mois vides sur le périmètre sélectionné.
+Mois vides =
+SUM('Mensuel'[VacRotation])+SUM('Mensuel'[VacTravaux])
+
+// Mensuel / Exploitation — Logements-mois occupés divisés par les logements-mois du parc.
+Occupation =
+DIVIDE([Mois logements] - [Mois vides], [Mois logements])
+
+// Mensuel / Exploitation — Coût de la vacance sur le périmètre sélectionné.
+Coût de la vacance =
+[Pendant les travaux]+[Entre deux locations]
+
+// Mensuel / Exploitation — Reste à encaisser sur le périmètre sélectionné.
+Reste à encaisser =
+[Facturation]-[Loyers encaissés]
+
+// Mensuel / Exploitation — Encaissement sur le périmètre sélectionné.
+Encaissement =
+DIVIDE([Loyers encaissés],[Facturation])
+
+// Mensuel / Exploitation — Écart au budget sur le périmètre sélectionné.
+Écart au budget =
+[Dépenses]-[Budget travaux]
+
+// Mensuel / Exploitation — Délai supérieur à 48 h sur le périmètre sélectionné.
+Délai supérieur à 48 h =
+DIVIDE([Retards],[Demandes reçues])
+
+// Mensuel / Exercice précédent — Même sélection de dates décalée d’un an. Sélectionner un seul exercice.
+Mois logements N-1 =
+IF(HASONEVALUE('Calendrier'[Annee]), CALCULATE([Mois logements], SAMEPERIODLASTYEAR('Calendrier'[Date])))
+
+// Mensuel / Exercice précédent — Même sélection de dates décalée d’un an. Sélectionner un seul exercice.
+Pendant les travaux N-1 =
+IF(HASONEVALUE('Calendrier'[Annee]), CALCULATE([Pendant les travaux], SAMEPERIODLASTYEAR('Calendrier'[Date])))
+
+// Mensuel / Exercice précédent — Même sélection de dates décalée d’un an. Sélectionner un seul exercice.
+Entre deux locations N-1 =
+IF(HASONEVALUE('Calendrier'[Annee]), CALCULATE([Entre deux locations], SAMEPERIODLASTYEAR('Calendrier'[Date])))
+
+// Mensuel / Exercice précédent — Même sélection de dates décalée d’un an. Sélectionner un seul exercice.
+Facturation N-1 =
+IF(HASONEVALUE('Calendrier'[Annee]), CALCULATE([Facturation], SAMEPERIODLASTYEAR('Calendrier'[Date])))
+
+// Mensuel / Exercice précédent — Même sélection de dates décalée d’un an. Sélectionner un seul exercice.
+Loyers encaissés N-1 =
+IF(HASONEVALUE('Calendrier'[Annee]), CALCULATE([Loyers encaissés], SAMEPERIODLASTYEAR('Calendrier'[Date])))
+
+// Mensuel / Exercice précédent — Même sélection de dates décalée d’un an. Sélectionner un seul exercice.
+Budget travaux N-1 =
+IF(HASONEVALUE('Calendrier'[Annee]), CALCULATE([Budget travaux], SAMEPERIODLASTYEAR('Calendrier'[Date])))
+
+// Mensuel / Exercice précédent — Même sélection de dates décalée d’un an. Sélectionner un seul exercice.
+Dépenses N-1 =
+IF(HASONEVALUE('Calendrier'[Annee]), CALCULATE([Dépenses], SAMEPERIODLASTYEAR('Calendrier'[Date])))
+
+// Mensuel / Exercice précédent — Même sélection de dates décalée d’un an. Sélectionner un seul exercice.
+Demandes reçues N-1 =
+IF(HASONEVALUE('Calendrier'[Annee]), CALCULATE([Demandes reçues], SAMEPERIODLASTYEAR('Calendrier'[Date])))
+
+// Mensuel / Exercice précédent — Même sélection de dates décalée d’un an. Sélectionner un seul exercice.
+Retards N-1 =
+IF(HASONEVALUE('Calendrier'[Annee]), CALCULATE([Retards], SAMEPERIODLASTYEAR('Calendrier'[Date])))
+
+// Mensuel / Exercice précédent — Même sélection de dates décalée d’un an. Sélectionner un seul exercice.
+Réclamations reçues N-1 =
+IF(HASONEVALUE('Calendrier'[Annee]), CALCULATE([Réclamations reçues], SAMEPERIODLASTYEAR('Calendrier'[Date])))
+
+// Mensuel / Exercice précédent — Même sélection de dates décalée d’un an. Sélectionner un seul exercice.
+Cas de panne N-1 =
+IF(HASONEVALUE('Calendrier'[Annee]), CALCULATE([Cas de panne], SAMEPERIODLASTYEAR('Calendrier'[Date])))
+
+// Mensuel / Exercice précédent — Même sélection de dates décalée d’un an. Sélectionner un seul exercice.
+Mois vides N-1 =
+IF(HASONEVALUE('Calendrier'[Annee]), CALCULATE([Mois vides], SAMEPERIODLASTYEAR('Calendrier'[Date])))
+
+// Mensuel / Exercice précédent — Même sélection de dates décalée d’un an. Sélectionner un seul exercice.
+Occupation N-1 =
+IF(HASONEVALUE('Calendrier'[Annee]), CALCULATE([Occupation], SAMEPERIODLASTYEAR('Calendrier'[Date])))
+
+// Mensuel / Exercice précédent — Même sélection de dates décalée d’un an. Sélectionner un seul exercice.
+Coût de la vacance N-1 =
+IF(HASONEVALUE('Calendrier'[Annee]), CALCULATE([Coût de la vacance], SAMEPERIODLASTYEAR('Calendrier'[Date])))
+
+// Mensuel / Exercice précédent — Même sélection de dates décalée d’un an. Sélectionner un seul exercice.
+Reste à encaisser N-1 =
+IF(HASONEVALUE('Calendrier'[Annee]), CALCULATE([Reste à encaisser], SAMEPERIODLASTYEAR('Calendrier'[Date])))
+
+// Mensuel / Exercice précédent — Même sélection de dates décalée d’un an. Sélectionner un seul exercice.
+Encaissement N-1 =
+IF(HASONEVALUE('Calendrier'[Annee]), CALCULATE([Encaissement], SAMEPERIODLASTYEAR('Calendrier'[Date])))
+
+// Mensuel / Exercice précédent — Même sélection de dates décalée d’un an. Sélectionner un seul exercice.
+Écart au budget N-1 =
+IF(HASONEVALUE('Calendrier'[Annee]), CALCULATE([Écart au budget], SAMEPERIODLASTYEAR('Calendrier'[Date])))
+
+// Mensuel / Exercice précédent — Même sélection de dates décalée d’un an. Sélectionner un seul exercice.
+Délai supérieur à 48 h N-1 =
+IF(HASONEVALUE('Calendrier'[Annee]), CALCULATE([Délai supérieur à 48 h], SAMEPERIODLASTYEAR('Calendrier'[Date])))
+
+// Mensuel / Suivi du parc — Résidences sur le périmètre sélectionné.
+Résidences =
+COUNTROWS(Sites)
+
+// Mensuel / Suivi du parc — Logements sur le périmètre sélectionné.
+Logements =
+SUM('Sites'[Parc])
+
+// Mensuel / Suivi du parc — Surface totale sur le périmètre sélectionné.
+Surface totale =
+SUM('Sites'[Surface])
+
+// Mensuel / Suivi du parc — Logements F et G sur le périmètre sélectionné.
+Logements F et G =
+CALCULATE([Logements],KEEPFILTERS('Sites'[DPE] IN {"F","G"}))+0
+
+// Mensuel / Suivi du parc — Énergie en GWh sur le périmètre sélectionné.
+Énergie en GWh =
+DIVIDE(SUM('Mensuel'[Wh]),1000000000)
+
+// Mensuel / Suivi du parc — kWh par m² sur le périmètre sélectionné.
+kWh par m² =
+DIVIDE([Énergie en GWh]*1000000,[Surface totale])
+
+// Mensuel / Suivi du parc — Relevés en millions sur le périmètre sélectionné.
+Relevés en millions =
+DIVIDE(SUM('Mensuel'[Releves]),1000000)
+
+// Mensuel / Suivi du parc — Taux des alertes sur le périmètre sélectionné.
+Taux des alertes =
+DIVIDE(SUM('Mensuel'[Alertes]),SUM('Mensuel'[Releves]))
+
+// Mensuel / Suivi du parc — Exécution sur le périmètre sélectionné.
+Exécution =
+DIVIDE([Dépenses],[Budget travaux])
+
+// Mensuel / Suivi du parc — Part des montants facturés qui ne sont pas encaissés dans le même mois.
+Non encaissé =
+DIVIDE([Reste à encaisser], [Facturation])
+
+// Mensuel / Suivi du parc — Vacance travaux sur le périmètre sélectionné.
+Vacance travaux =
+DIVIDE([Pendant les travaux],[Coût de la vacance])
+
+// Mensuel / Suivi du parc — Dépenses par logement sur le périmètre sélectionné.
+Dépenses par logement =
+DIVIDE([Dépenses],[Logements])
+
+// Mensuel / Test 2025 et tournée — Nombre maximal de visites par mois pour le parc complet, avant filtre d’agence.
+Visites par mois =
+SELECTEDVALUE('Capacite'[Visites], 12)
+
+// Mensuel / Test 2025 et tournée — Les rangs sont attribués au niveau du parc. Filtrer une agence ne modifie pas la liste des visites.
+Sélections =
+VAR plafond = [Visites par mois] RETURN IF(COUNTROWS(Previsions) > 0, CALCULATE(COUNTROWS(Previsions), KEEPFILTERS('Previsions'[Rang] <= plafond)) + 0)
+
+// Mensuel / Test 2025 et tournée — Les rangs sont attribués au niveau du parc. Filtrer une agence ne modifie pas la liste des visites.
+Cas repérés =
+VAR plafond = [Visites par mois] RETURN IF(COUNTROWS(Previsions) > 0, CALCULATE(SUM('Previsions'[Cible]), KEEPFILTERS('Previsions'[Rang] <= plafond)) + 0)
+
+// Mensuel / Test 2025 et tournée — Cas observés sur le périmètre sélectionné.
+Cas observés =
+SUM('Previsions'[Cible])
+
+// Mensuel / Test 2025 et tournée — Précision sur le périmètre sélectionné.
+Précision =
+DIVIDE([Cas repérés],[Sélections])
+
+// Mensuel / Test 2025 et tournée — Rappel sur le périmètre sélectionné.
+Rappel =
+DIVIDE([Cas repérés],[Cas observés])
+
+// Mensuel / Test 2025 et tournée — Une seule méthode à la fois. Le total des trois détections compterait les mêmes cas plusieurs fois.
+Repérés par méthode =
+VAR plafond = [Visites par mois] RETURN IF(HASONEVALUE('Comparatif'[Methode]) && COUNTROWS(Comparatif) > 0, CALCULATE(SUM('Comparatif'[Cible]), KEEPFILTERS('Comparatif'[Rang] <= plafond)) + 0)
+
+// Mensuel / Test 2025 et tournée — Janvier 2026. Score sans résultat connu, indépendant de la période historique.
+Risque de janvier =
+IF(HASONEVALUE('Sites'[Site]) && MIN('Sites'[Rang]) <= [Visites par mois], MAX('Sites'[Score]))
+
+// Mensuel / Test 2025 et tournée — Les rangs sont attribués au niveau du parc. Filtrer une agence ne modifie pas la liste des visites.
+Cas par alertes =
+VAR plafond = [Visites par mois] RETURN IF(COUNTROWS(Previsions) > 0, CALCULATE(SUM('Previsions'[Cible]), KEEPFILTERS('Previsions'[RangAlerte] <= plafond)) + 0)
+
+// Mensuel / Hypothèses — Part récupérée sur le périmètre sélectionné.
+Part récupérée =
+DIVIDE(SELECTEDVALUE('Reduction'[Valeur],10),100)
+
+// Mensuel / Hypothèses — Loyers supplémentaires sur le périmètre sélectionné.
+Loyers supplémentaires =
+[Part récupérée]*[Pendant les travaux]
+
+// Mensuel / Hypothèses — Coût du programme sur le périmètre sélectionné.
+Coût du programme =
+1000*SELECTEDVALUE('Cout'[Valeur],150)
+
+// Mensuel / Hypothèses — Coût ponctuel imputé une seule fois au périmètre sélectionné. Les soldes locaux ne se somment pas.
+Solde simulé =
+IF(NOT ISBLANK([Pendant les travaux]), [Loyers supplémentaires] - [Coût du programme])
+
+// Mensuel / Hypothèses — Seuil minimal sur le périmètre sélectionné.
+Seuil minimal =
+DIVIDE([Coût du programme],[Pendant les travaux])
+
+// Mensuel / Maintenance — Candidats de janvier 2026 retenus dans le périmètre au seuil de capacité choisi.
+Visites proposées =
+VAR plafond = [Visites par mois] RETURN CALCULATE(COUNTROWS(Sites), KEEPFILTERS('Sites'[Rang] <= plafond)) + 0
+
+// Mensuel / Lecture — Variation du montant vacant à période comparable.
+Évolution vacance =
+DIVIDE([Coût de la vacance] - [Coût de la vacance N-1], [Coût de la vacance N-1])
+
+// Mensuel / Lecture — Loyer mensuel de chaque résidence à pleine occupation.
+Loyer potentiel =
+SUMX(Mensuel, RELATED('Sites'[Parc]) * 'Mensuel'[Loyer])
+
+// Mensuel / Contrôles — Contrôle de conservation des loyers. Attendu zéro.
+Contrôle locatif =
+[Loyer potentiel] - [Coût de la vacance] - [Loyers encaissés] - [Reste à encaisser]
+
+// Mensuel / Maintenance — Cas repérés en plus par la logistique, à capacité égale.
+Écart des méthodes =
+[Cas repérés] - [Cas par alertes]
+
+// Mensuel / Lecture — Rang décroissant de l’écart à l’enveloppe dans la sélection.
+Rang agence =
+IF(HASONEVALUE('Sites'[Agence]),RANKX(ALLSELECTED('Sites'[Agence]), [Écart au budget], , DESC, DENSE))
+
+// Mensuel / Lecture — Cumul de la facturation depuis janvier.
+Facturation cumulée =
+IF(HASONEVALUE('Calendrier'[Annee]), TOTALYTD([Facturation], 'Calendrier'[Date]))
+
+// Mensuel / Maintenance — Nombre de prédictions classées par mois de calcul au lieu du mois cible. Décembre 2024 à novembre 2025.
+Scores à date =
+CALCULATE(COUNTROWS(Previsions), USERELATIONSHIP('Previsions'[DateScore], 'Calendrier'[Date]))
+
+// Mensuel / Maintenance — Précision au seuil d’intervention choisi, par méthode.
+Précision méthode =
+VAR plafond = [Visites par mois] RETURN DIVIDE([Repérés par méthode], CALCULATE(COUNTROWS(Comparatif), KEEPFILTERS('Comparatif'[Rang] <= plafond)))
+
+// Mensuel / Maintenance — Part des incidents couverts dans la sélection courante, par méthode.
+Rappel méthode =
+DIVIDE([Repérés par méthode], SUM('Comparatif'[Cible]))
+
+// Mensuel / Maintenance — Erreur quadratique moyenne des probabilités. Plus elle est basse, mieux le modèle est calibré à discrimination donnée.
+Brier méthode =
+IF(HASONEVALUE('Comparatif'[Methode]), AVERAGEX(Comparatif, ('Comparatif'[Cible] - 'Comparatif'[Score]) ^ 2))

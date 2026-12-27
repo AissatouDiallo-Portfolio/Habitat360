@@ -1,0 +1,8 @@
+﻿Origine du filtre;Détail filtré;Cardinalité;Statut;Propagation
+Calendrier.Date;Mensuel.DateMois;one → many;Active;oneDirection
+Sites.Site;Mensuel.Site;one → many;Active;oneDirection
+Sites.Site;Previsions.Site;one → many;Active;oneDirection
+Sites.Site;Comparatif.Site;one → many;Active;oneDirection
+Calendrier.Date;Comparatif.DateMois;one → many;Active;oneDirection
+Calendrier.Date;Previsions.DateMois;one → many;Active;oneDirection
+Calendrier.Date;Previsions.DateScore;one → many;Inactive;oneDirection

@@ -1,0 +1,77 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "e255d80a443de9fa4db6",
+  "displayName": "Repères d’agence",
+  "displayOption": "FitToPage",
+  "width": 510,
+  "height": 301,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#F4F2EB'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "type": "Tooltip",
+  "visibility": "HiddenInViewMode",
+  "pageBinding": {
+    "name": "884e4ab12e7bea0f4642",
+    "type": "Tooltip",
+    "acceptsFilterContext": "Default",
+    "parameters": [
+      {
+        "name": "aacd21cf850bf694578d",
+        "boundFilter": "a456977d7a7ce294e539",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Sites"
+              }
+            },
+            "Property": "Agence"
+          }
+        },
+        "asAggregation": false
+      }
+    ]
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "a456977d7a7ce294e539",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Sites"
+              }
+            },
+            "Property": "Agence"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "User"
+      }
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "Habitat360",
+  "dataColors": [
+    "#146350",
+    "#C65028",
+    "#889F36",
+    "#474BB6",
+    "#E4B15B",
+    "#459A93"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#103D37",
+  "tableAccent": "#156653"
+}

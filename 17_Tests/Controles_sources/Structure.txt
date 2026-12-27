@@ -1,0 +1,6 @@
+Aissatou Diallo / Habitat360 / Archive des contrôles V2
+
+11 pages, 246 visuels, 91 actions, 9 signets. Cibles et géométrie cohérentes.
+9 tables, 73 mesures. Références, parenthèses et sources embarquées vérifiées.
+7 relations. Cardinalités, sens et clés réconciliés dans les instantanés.
+6 périmètres de sécurité réconciliés. Exécution des rôles à vérifier dans Desktop.

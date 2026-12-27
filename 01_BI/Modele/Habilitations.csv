@@ -1,0 +1,13 @@
+﻿Rôle;Droit modèle;Table;Condition
+Agence_Belvedere;read;Sites;"'Sites'[Agence] = ""Belvédère"""
+Agence_Belvedere;read;Evaluation;FALSE()
+Agence_Les_Docks;read;Sites;"'Sites'[Agence] = ""Les Docks"""
+Agence_Les_Docks;read;Evaluation;FALSE()
+Agence_Ormeaux;read;Sites;"'Sites'[Agence] = ""Ormeaux"""
+Agence_Ormeaux;read;Evaluation;FALSE()
+Agence_Prairies;read;Sites;"'Sites'[Agence] = ""Prairies"""
+Agence_Prairies;read;Evaluation;FALSE()
+Agence_Rive_Sud;read;Sites;"'Sites'[Agence] = ""Rive Sud"""
+Agence_Rive_Sud;read;Evaluation;FALSE()
+Agence_Vallons;read;Sites;"'Sites'[Agence] = ""Vallons"""
+Agence_Vallons;read;Evaluation;FALSE()

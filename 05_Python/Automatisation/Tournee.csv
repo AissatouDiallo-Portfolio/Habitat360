@@ -1,0 +1,13 @@
+﻿MoisCible,Rang,Site,Agence,Residence,DPE,Score,TauxAlerte,Demandes,Hors48h
+202601,1,88,Prairies,Les Peupliers 4,G,0.97506958,30.51,34,8
+202601,2,23,Belvédère,Les Lilas 1,E,0.95892321,33.04,11,1
+202601,3,112,Rive Sud,Les Peupliers 5,G,0.8323214,19.06,18,5
+202601,4,84,Prairies,Les Tilleuls 4,G,0.69217164,19.1,16,3
+202601,5,93,Prairies,Les Magnolias 4,C,0.56821035,17.93,6,1
+202601,6,4,Belvédère,Les Frênes 1,D,0.51151894,9.83,16,4
+202601,7,106,Rive Sud,Les Roseaux 5,E,0.50205392,12.25,16,3
+202601,8,37,Les Docks,Les Érables 2,B,0.41565803,11.32,15,2
+202601,9,63,Ormeaux,Les Lierres 3,E,0.411077,7.97,18,5
+202601,10,102,Rive Sud,Les Saules 5,E,0.39547729,12.43,5,0
+202601,11,124,Vallons,Les Frênes 6,F,0.34445147,7.22,10,2
+202601,12,138,Vallons,Les Marronniers 6,F,0.33758341,6.65,8,2

@@ -1,0 +1,12 @@
+Aissatou Diallo / Habitat360 / Archive des contrôles V2
+
+Calendrier.pq Parse Ok ok
+Capacite.pq Parse Ok ok
+CheminExcel.pq Parse Ok ok
+Comparatif.pq Parse Ok ok
+Cout.pq Parse Ok ok
+Evaluation.pq Parse Ok ok
+Mensuel.pq Parse Ok ok
+Previsions.pq Parse Ok ok
+Reduction.pq Parse Ok ok
+Sites.pq Parse Ok ok

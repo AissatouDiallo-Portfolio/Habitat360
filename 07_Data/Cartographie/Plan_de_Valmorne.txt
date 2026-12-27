@@ -1,0 +1,11 @@
+﻿Aissatou Diallo / Habitat360
+
+PLAN DE VALMORNE   /   QGIS
+
+Garder Valmorne.qgz et Valmorne.gpkg côte à côte. Le projet a été créé et relu avec les bibliothèques de QGIS 3.40. Les chemins vers la couche sont relatifs.
+
+Les points de couleur figurent les 144 résidences par classe énergétique. Les pastilles vert clair numérotées identifient, dans l’ordre du score, les douze propositions de visite pour janvier 2026. Masquer cette seconde couche pour retrouver le DPE derrière les pastilles. Utiliser l’outil d’identification pour lire la fiche d’un site.
+
+Dans la table de la couche Parc, filtrer avec "Rang" <= 12 AND "RangAlerte" > 12 pour voir les suggestions de la régression absentes de la liste des alertes. Inverser les deux comparaisons pour la situation réciproque.
+
+Les coordonnées X et Y sont exprimées en mètres dans le système local arbitraire de Valmorne. Il n’existe aucune correspondance avec des adresses réelles. Les attributs financiers et le nombre de mois avec une panne sont les cumuls de 2025. Le fichier CSV fournit une copie des attributs.

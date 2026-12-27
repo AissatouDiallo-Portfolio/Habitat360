@@ -1,0 +1,13 @@
+// Aissatou Diallo / Habitat360
+// Résultats de tous les périmètres hors rôle. Pour la sécurité, utiliser aussi Afficher comme dans le rapport.
+EVALUATE
+CALCULATETABLE(
+    SUMMARIZECOLUMNS(
+        'Sites'[Agence],
+        "Résidences", [Résidences],
+        "Logements", [Logements],
+        "Écart au budget", [Écart au budget],
+        "Coût de la vacance", [Coût de la vacance]
+    ),
+    'Calendrier'[Annee] = 2025
+)

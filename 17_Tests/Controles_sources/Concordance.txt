@@ -1,0 +1,18 @@
+Aissatou Diallo / Habitat360 / Archive des contrôles V2
+
+        Indicateur   Observe   Attendu  Conforme
+Coût de la vacance 8989907.0 8989907.0         1
+   Écart au budget 1241290.0 1241290.0         1
+   Écart aux Docks  673049.0  673049.0         1
+Solde du programme  340648.3  340648.3         1
+  Égalité locative       0.0       0.0         1
+Cas réels observés     205.0     205.0         1
+        12 visites      68.0      68.0         1
+        18 visites      94.0      94.0         1
+Sites : 144 lignes, 13 champs Excel, 12 champs SQLite concordants
+Mensuel : 6,912 lignes, 16 champs Excel, 16 champs SQLite concordants
+Calendrier : 48 lignes, 4 champs Excel, 3 champs SQLite concordants
+Evaluation : 6 lignes, 12 champs Excel, 12 champs SQLite concordants
+Previsions : 1,728 lignes, 8 champs Excel, 7 champs SQLite concordants
+Trois modèles, 5 184 scores du test concordants.
+Contrôles réussis. Les expressions DAX, M et la sécurité restent à tester dans Desktop.
